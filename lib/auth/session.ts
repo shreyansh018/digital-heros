@@ -1,8 +1,8 @@
 ﻿import { cookies } from 'next/headers';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { getServerEnv } from '@/lib/env';
+import { LEGACY_SESSION_COOKIE_NAME, SESSION_COOKIE_NAME } from '@/lib/auth/constants';
 
-const COOKIE_NAME = 'dh_session';
 const MAX_AGE = 60 * 60 * 24 * 7; // 7 days
 
 type SessionPayload = { uid: string; iat: number; exp: number };
@@ -42,21 +42,28 @@ export function verifySessionToken(token: string | undefined | null): SessionPay
 export async function setSessionCookie(uid: string) {
   const token = createSessionToken(uid);
   const jar = await cookies();
-  jar.set(COOKIE_NAME, token, {
+  jar.set(SESSION_COOKIE_NAME, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
-    maxAge: MAX_AGE,
   });
 }
 
 export async function clearSessionCookie() {
   const jar = await cookies();
-  jar.set(COOKIE_NAME, '', { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 0 });
+  const options = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax' as const,
+    path: '/',
+    maxAge: 0,
+  };
+  jar.set(SESSION_COOKIE_NAME, '', options);
+  jar.set(LEGACY_SESSION_COOKIE_NAME, '', options);
 }
 
 export async function getSessionCookie() {
   const jar = await cookies();
-  return jar.get(COOKIE_NAME)?.value;
+  return jar.get(SESSION_COOKIE_NAME)?.value;
 }

@@ -65,3 +65,35 @@
 @media(max-width:650px){.mobile-nav{display:block}.site-header .mobile-nav-menu{display:flex}.site-header{gap:10px}.brand{font-size:10px}.panel-head{flex-direction:column}.notification-item{flex-direction:column}.notification-top{flex-direction:column;gap:4px}.studio-toolbar{flex-direction:column}.studio-toolgroup{width:100%}.studio-toolgroup .button{flex:1;justify-content:center}.admin-orders{grid-template-columns:1fr}.order-actions{flex-wrap:wrap}}
 
 body{font-family:var(--font-manrope)}
+
+/* Admin and account forms use the same deliberate field treatment as the
+   configurator instead of falling back to browser-default controls. */
+.form-field{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:700;color:#4b4f48}
+.profile-form .form-field{max-width:560px}
+.profile-form .form-field input,.admin-form input,.admin-form textarea{width:100%;border:1px solid #c9cbc1;border-radius:10px;background:#fff;padding:13px 14px;color:var(--ink);font-size:14px;line-height:1.4;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.profile-form .form-field input:focus,.admin-form input:focus,.admin-form textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(23,60,48,.12);background:#fff}
+.admin-management{padding:28px}
+.admin-management .panel-head{align-items:center}
+.admin-management .panel-head h2{font-size:28px;margin:0}
+.admin-management-section{border-top:1px solid var(--line);padding-top:24px;margin-top:26px}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px}
+.section-heading h3{font-size:18px;margin:0 0 5px}
+.admin-user-grid,.admin-record-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-user-card,.admin-record-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:18px}
+.admin-user-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.admin-user-heading strong,.admin-record-card strong{display:block;font-size:14px}
+.admin-user-heading span:not(.status),.admin-record-card span:not(.status){display:block;margin-top:5px;color:var(--muted);font-size:11px;overflow-wrap:anywhere}
+.admin-role-list{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}
+.admin-role-option{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:8px 10px;background:var(--paper);font:10px 'DM Mono',monospace;text-transform:uppercase}
+.admin-role-option input{width:15px;height:15px;margin:0;accent-color:var(--green)}
+.admin-user-action{width:100%}
+.admin-form{border:1px solid var(--line);border-radius:12px;background:#f7f6f1;padding:18px;margin-bottom:14px}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.form-field-wide{grid-column:1/-1}
+.admin-form textarea{resize:vertical;min-height:76px}
+.admin-record-card{display:flex;flex-direction:column;gap:10px}
+.admin-record-card p{color:var(--muted);font-size:12px;line-height:1.55;margin:0;flex:1}
+.admin-record-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.admin-record-meta b{font-size:16px}
+.admin-feedback{border:1px solid #e5b8ad;border-radius:10px;background:#fff5f2;color:#9a3828;padding:12px;font-size:12px}
+@media(max-width:650px){.admin-management{padding:20px}.admin-management .panel-head{align-items:flex-start;flex-direction:column}.admin-user-grid,.admin-record-grid,.admin-form-grid{grid-template-columns:1fr}.form-field-wide{grid-column:auto}}

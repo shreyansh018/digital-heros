@@ -15,5 +15,16 @@ export function ProfileForm({ initialName, email }: { initialName: string; email
     } catch (error: unknown) { setMessage(error instanceof Error ? error.message : 'Unable to save profile'); }
     finally { setBusy(false); }
   }
-  return <form className="panel" onSubmit={submit}><h2>Profile &amp; settings</h2><label htmlFor="profile-name">Name</label><input id="profile-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={120} required /><p className="micro">Signed in as {email}. Authentication is managed by Firebase.</p><button className="button primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>{message && <p role="status" className="micro">{message}</p>}</form>;
+  return (
+    <form className="panel profile-form" onSubmit={submit}>
+      <h2>Profile &amp; settings</h2>
+      <label className="form-field" htmlFor="profile-name">
+        Name
+        <input id="profile-name" value={name} onChange={(event) => setName(event.target.value)} maxLength={120} required />
+      </label>
+      <p className="micro">Signed in as {email}. Authentication is managed by Firebase.</p>
+      <button className="button primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
+      {message && <p role="status" className="micro">{message}</p>}
+    </form>
+  );
 }

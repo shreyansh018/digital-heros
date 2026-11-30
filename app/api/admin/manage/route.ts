@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
-import { and, desc, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { requireUser } from '@/lib/auth/server';
 import { getDb } from '@/lib/db';
-import { products, productDivisions, templates, users, userRoles } from '@/lib/db/schema';
+import { products, templates, users, userRoles } from '@/lib/db/schema';
 import { roleSchema } from '@/lib/validation';
+import { getAdminManagementData } from '@/lib/admin/service';
 
 const userPatchSchema = z.object({
   type: z.literal('user'),
@@ -43,23 +44,7 @@ async function admin() {
 export async function GET() {
   try {
     await admin();
-    const db = getDb();
-    const [userRows, roleRows, productRows, divisionRows, templateRows] = await Promise.all([
-      db.select().from(users).orderBy(desc(users.createdAt)),
-      db.select().from(userRoles),
-      db.select().from(products).orderBy(desc(products.updatedAt)),
-      db.select().from(productDivisions).orderBy(productDivisions.sortOrder),
-      db.select().from(templates).orderBy(desc(templates.updatedAt)),
-    ]);
-    return NextResponse.json({
-      users: userRows.map((user) => ({
-        ...user,
-        roles: roleRows.filter((role) => role.userId === user.id).map((role) => role.role),
-      })),
-      products: productRows,
-      divisions: divisionRows,
-      templates: templateRows,
-    });
+    return NextResponse.json(await getAdminManagementData());
   } catch (error: unknown) {
     const status = (error as { status?: number })?.status ?? 500;
     return NextResponse.json({ error: error instanceof Error ? error.message : 'Request failed' }, { status });
