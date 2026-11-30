@@ -13,6 +13,3 @@ export function getDb() {
   _db = drizzle(_client, { schema });
   return _db;
 }
-
-export type Db = ReturnType<typeof getDb>;
-export { schema };

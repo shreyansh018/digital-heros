@@ -205,5 +205,3 @@ export function VdpPanel({ orderId, placeholders = [], className = '', onComplet
     </section>
   );
 }
-
-export default VdpPanel;

@@ -24,7 +24,7 @@ async function razorpayFetch(path: string, init?: RequestInit) {
   return data;
 }
 
-export function verifyCheckoutSignature(args: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) {
+function verifyCheckoutSignature(args: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) {
   const env = getServerEnv();
   const body = `${args.razorpay_order_id}|${args.razorpay_payment_id}`;
   const expected = crypto.createHmac('sha256', env.RAZORPAY_KEY_SECRET || '').update(body).digest('hex');
@@ -33,7 +33,7 @@ export function verifyCheckoutSignature(args: { razorpay_order_id: string; razor
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
-export function verifyWebhookSignature(rawBody: string, signature: string) {
+function verifyWebhookSignature(rawBody: string, signature: string) {
   const env = getServerEnv();
   const expected = crypto.createHmac('sha256', env.RAZORPAY_WEBHOOK_SECRET || '').update(rawBody).digest('hex');
   const a = Buffer.from(expected);

@@ -6,7 +6,7 @@ import { writeAudit } from '@/lib/audit';
 import type { SessionUser } from '@/lib/rbac';
 import { canActAsCustomer, hasRole } from '@/lib/rbac';
 
-export async function getOrderById(id: string) {
+async function getOrderById(id: string) {
   const db = getDb();
   return db.query.orders.findFirst({ where: eq(orders.id, id) });
 }

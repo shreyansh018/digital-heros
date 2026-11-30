@@ -6,7 +6,7 @@ export type CatalogDivisionSlug =
   | 'trophies'
   | 'laser-cut-work';
 
-export type SelectConfigOption = {
+type SelectConfigOption = {
   value: string;
   label: string;
   description?: string;
@@ -45,7 +45,7 @@ export type ProductPricingRules = {
   volumeDiscounts?: VolumeDiscountRule[];
 };
 
-export type ConceptWork = {
+type ConceptWork = {
   title: string;
   description: string;
   variant: 'a' | 'b';

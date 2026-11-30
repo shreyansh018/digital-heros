@@ -59,7 +59,7 @@ export async function retryEmailDelivery(deliveryId: string) {
   });
 }
 
-export async function sendTransactionalEmail(args: { to: string; template: EmailTemplate; data: Record<string, any>; notificationId?: string }) {
+async function sendTransactionalEmail(args: { to: string; template: EmailTemplate; data: Record<string, any>; notificationId?: string }) {
   const env = getServerEnv();
   const subject = subjects[args.template];
   const html = renderTemplate(args.template, args.data);

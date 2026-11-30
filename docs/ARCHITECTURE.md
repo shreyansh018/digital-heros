@@ -3,7 +3,7 @@
 ## Finalized decisions implemented
 - Razorpay **test mode** architecture with env-driven cutover (`RAZORPAY_MODE`).
 - Firebase Auth (email/password + Google) for identity; Firebase Admin SDK server verification; HTTP-only app session cookie.
-- PostgreSQL/Supabase as system of record for profiles, roles, orders, proofs, payments, notifications, audit, jobs.
+- PostgreSQL/Supabase as system of record for users, roles, orders, proofs, payments, notifications, audit, jobs.
 - RBAC roles: `customer`, `admin`, `designer`, `production` with server-side enforcement.
 - Order workflow: `quote -> order_created -> artwork_submitted -> proof_generated -> proof_approval -> payment -> production -> completed -> shipped`.
 - Production gate: approved proof + verified captured payment required.

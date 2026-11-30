@@ -23,10 +23,6 @@ import {
 } from './fit-text';
 import type { VdpBatchResult, VdpManifestRow, VdpRow } from './shared';
 
-export type { VdpBatchResult, VdpManifest, VdpManifestRow, VdpRow } from './shared';
-export { fitTextToBox, fitVdpTextObject } from './fit-text';
-export type { FitTextToBoxInput, FitTextToBoxResult, VdpTextFitConfig } from './fit-text';
-
 export async function runVdpBatch(args: {
   orderId: string;
   actor: SessionUser;
@@ -179,7 +175,7 @@ export async function runVdpBatch(args: {
 }
 
 /** Substitute literal values and fit only text objects bound to CSV columns. */
-export function applyVdpRow(
+function applyVdpRow(
   doc: DesignDocument,
   row: VdpRow,
   fitConfigs?: Map<string, VdpTextFitConfig>,

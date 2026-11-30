@@ -7,7 +7,6 @@ import { writeAudit } from '@/lib/audit';
 import { transitionOrder, invalidateApprovalOnArtworkChange } from '@/lib/orders/service';
 import {
   designDocumentSchema,
-  emptyDesignDocument,
   type DesignCanvas,
   type DesignDocument,
 } from './types';
@@ -239,16 +238,4 @@ export async function loadDesignVersion(args: {
     version: row.version,
     document: designDocumentSchema.parse(row.documentJson),
   };
-}
-
-/** Convenience helper used by the render pipeline when an order is the entry point. */
-export async function loadDesignForOrder(orderId: string, version?: number) {
-  const design = await getDesignForOrder(orderId);
-  if (!design) throw httpError('No artwork has been submitted for this order', 409);
-  const loaded = await loadDesignVersion({ designDocumentId: design.document.id, version });
-  return { designDocument: design.document, ...loaded };
-}
-
-export function defaultDesignForCanvas(canvas: DesignCanvas): DesignDocument {
-  return emptyDesignDocument(canvas);
 }

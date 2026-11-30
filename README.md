@@ -31,7 +31,7 @@ This repository is a production-oriented web-to-print application. It includes F
    ```bash
    npm run db:migrate
    ```
-   Or apply `supabase/migrations/0001_production_schema.sql` through your migration process.
+   Or apply `supabase/migrations/0001_production_schema.sql` and `supabase/migrations/0002_admin_management.sql` in order through your migration process.
 4. **Seed/admin bootstrap**
    ```bash
    npm run db:seed
@@ -133,7 +133,7 @@ Checklist:
 - `supabase/migrations/` — versioned database migrations
 - `tests/` — unit and domain tests
 - `e2e/` — Playwright browser tests
-- `scripts/` — explicit operational setup, seed, worker, and verification utilities
+- `scripts/` — seed, worker, user bootstrap, role, storage, and service setup utilities
 
 ## Quality gates
 

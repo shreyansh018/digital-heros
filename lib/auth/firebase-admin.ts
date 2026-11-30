@@ -6,7 +6,7 @@ let app: App | null = null;
 
 // Accepts the private key in common .env formats: quoted, JSON-style (with a
 // trailing comma), or with escaped \n newlines. Returns a valid PEM string.
-export function normalizePrivateKey(raw: string) {
+function normalizePrivateKey(raw: string) {
   let key = raw.trim();
   if (key.endsWith(',')) key = key.slice(0, -1).trim();
   if (
@@ -18,7 +18,7 @@ export function normalizePrivateKey(raw: string) {
   return key.replace(/\\n/g, '\n');
 }
 
-export function getFirebaseAdminApp() {
+function getFirebaseAdminApp() {
   if (app) return app;
   if (!hasFirebaseAdmin()) throw new Error('Firebase Admin is not configured. Set FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY.');
   const privateKey = normalizePrivateKey(process.env.FIREBASE_PRIVATE_KEY!);
@@ -32,7 +32,7 @@ export function getFirebaseAdminApp() {
   return app;
 }
 
-export function getAdminAuth() {
+function getAdminAuth() {
   return getAuth(getFirebaseAdminApp());
 }
 

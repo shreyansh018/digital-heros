@@ -1,4 +1,4 @@
-﻿export const ORDER_STATUSES = ['quote','order_created','artwork_submitted','proof_generated','proof_approval','payment','production','completed','shipped','cancelled'] as const;
+﻿const ORDER_STATUSES = ['quote','order_created','artwork_submitted','proof_generated','proof_approval','payment','production','completed','shipped','cancelled'] as const;
 export type OrderStatus = typeof ORDER_STATUSES[number];
 
 const transitions: Record<OrderStatus, OrderStatus[]> = {
@@ -24,8 +24,4 @@ export function assertTransition(from: OrderStatus, to: OrderStatus) {
     (err as any).status = 409;
     throw err;
   }
-}
-
-export function statusLabel(s: string) {
-  return s.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
 }

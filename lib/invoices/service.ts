@@ -26,7 +26,7 @@ function assertInvoiceAccess(actor: SessionUser, order: OrderRow) {
   }
 }
 
-export function buildInvoiceNumber(orderNumber: number, paymentId: string) {
+function buildInvoiceNumber(orderNumber: number, paymentId: string) {
   const paymentPart = paymentId.replace(/-/g, '').slice(0, 8).toUpperCase();
   return `DH-${String(orderNumber).padStart(6, '0')}-${paymentPart}`;
 }

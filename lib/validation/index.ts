@@ -1,9 +1,8 @@
 ﻿import { z } from 'zod';
 
 export const roleSchema = z.enum(['customer', 'admin', 'designer', 'production']);
-export const orderStatusSchema = z.enum(['quote','order_created','artwork_submitted','proof_generated','proof_approval','payment','production','completed','shipped','cancelled']);
+const orderStatusSchema = z.enum(['quote','order_created','artwork_submitted','proof_generated','proof_approval','payment','production','completed','shipped','cancelled']);
 
-export const registerSchema = z.object({ name: z.string().min(1).max(120), email: z.string().email(), password: z.string().min(8).max(128) });
 export const sessionSchema = z.object({ idToken: z.string().min(10) });
 
 export const orderCreateSchema = z.object({

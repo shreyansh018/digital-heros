@@ -3,7 +3,6 @@ import path from 'node:path';
 import { createCanvas, loadImage, GlobalFonts, type SKRSContext2D } from '@napi-rs/canvas';
 import {
   mmToPx,
-  outputPixelSize,
   type DesignCanvas,
   type DesignDocument,
   type DesignObject,
@@ -41,7 +40,7 @@ export function ensureFonts() {
   fontsReady = true;
 }
 
-export type AssetLoader = (src: string) => Promise<Buffer>;
+type AssetLoader = (src: string) => Promise<Buffer>;
 
 export type RenderOptions = {
   /** Override output DPI (defaults to the document canvas DPI). */
@@ -331,10 +330,4 @@ function wrapText(ctx: SKRSContext2D, text: string, maxWidth: number, spacingPx:
 
 function clamp(n: number, min: number, max: number) {
   return Math.min(max, Math.max(min, n));
-}
-
-/** Convenience: page dimensions for a document at its own DPI. */
-export function documentPixelSize(canvas: DesignCanvas, dpi = canvas.dpi) {
-  const size = outputPixelSize({ ...canvas, dpi });
-  return size;
 }

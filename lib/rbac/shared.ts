@@ -1,4 +1,4 @@
-﻿export const ROLES = ['customer', 'admin', 'designer', 'production'] as const;
+﻿const ROLES = ['customer', 'admin', 'designer', 'production'] as const;
 export type Role = typeof ROLES[number];
 
 export type SessionUser = {
@@ -16,7 +16,7 @@ export function hasRole(user: SessionUser | null | undefined, ...roles: Role[]) 
   return roles.some((r) => user.roles.includes(r));
 }
 
-export function isStaff(user: SessionUser | null | undefined) {
+function isStaff(user: SessionUser | null | undefined) {
   return hasRole(user, 'admin', 'designer', 'production');
 }
 
@@ -24,14 +24,6 @@ export function isStaff(user: SessionUser | null | undefined) {
  * legacy account also has the customer role. */
 export function canActAsCustomer(user: SessionUser | null | undefined) {
   return hasRole(user, 'customer') && !isStaff(user);
-}
-
-export function assertRole(user: SessionUser | null | undefined, ...roles: Role[]) {
-  if (!hasRole(user, ...roles)) {
-    const err = new Error('Forbidden');
-    (err as any).status = 403;
-    throw err;
-  }
 }
 
 export function canAccessOrder(user: SessionUser, order: { customerId: string; assignedDesignerId?: string | null }) {

@@ -14,7 +14,7 @@ function sign(data: string, secret: string) {
   return createHmac('sha256', secret).update(data).digest('base64url');
 }
 
-export function createSessionToken(uid: string) {
+function createSessionToken(uid: string) {
   const env = getServerEnv();
   const iat = Math.floor(Date.now() / 1000);
   const payload: SessionPayload = { uid, iat, exp: iat + MAX_AGE };

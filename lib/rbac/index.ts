@@ -28,7 +28,7 @@ export async function getUserWithRolesById(userId: string): Promise<SessionUser 
   return { id: row.id, firebaseUid: row.firebaseUid, email: row.email, name: row.name, emailVerified: row.emailVerified, status: row.status, roles: roles.map((r) => r.role as Role) };
 }
 
-export async function assignRole(userId: string, role: Role, assignedBy?: string) {
+async function assignRole(userId: string, role: Role, assignedBy?: string) {
   const db = getDb();
   await db.insert(userRoles).values({ userId, role, assignedBy }).onConflictDoNothing();
 }

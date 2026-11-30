@@ -18,14 +18,9 @@ import type {
   ProductPricingRules,
 } from './types';
 
-export async function getProductBySlug(slug: string) {
+async function getProductBySlug(slug: string) {
   const db = getDb();
   return db.query.products.findFirst({ where: eq(products.slug, slug) });
-}
-
-export async function listProducts() {
-  const db = getDb();
-  return db.select().from(products).where(eq(products.active, true));
 }
 
 function fallbackProduct(slug: string): CatalogProduct | null {

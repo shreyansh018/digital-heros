@@ -13,7 +13,7 @@ import { z } from 'zod';
  * space, and makes 300 DPI output a single multiplication.
  */
 
-export const DESIGN_SCHEMA_VERSION = 1 as const;
+const DESIGN_SCHEMA_VERSION = 1 as const;
 
 /** Hard limits — protect the renderer from hostile or accidental input. */
 export const DESIGN_LIMITS = {
@@ -38,8 +38,6 @@ export const FONT_STACKS = [
   'Impact',
 ] as const;
 
-export type FontStack = (typeof FONT_STACKS)[number];
-
 const hexColor = z
   .string()
   .regex(/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/, 'Expected a hex colour such as #121412');
@@ -53,7 +51,7 @@ const baseObject = {
   locked: z.boolean().default(false),
 };
 
-export const textObjectSchema = z.object({
+const textObjectSchema = z.object({
   ...baseObject,
   type: z.literal('text'),
   text: z.string().max(DESIGN_LIMITS.maxTextLength).default(''),
@@ -69,7 +67,7 @@ export const textObjectSchema = z.object({
   placeholder: z.string().max(64).nullable().default(null),
 });
 
-export const imageObjectSchema = z.object({
+const imageObjectSchema = z.object({
   ...baseObject,
   type: z.literal('image'),
   /**
@@ -85,7 +83,7 @@ export const imageObjectSchema = z.object({
   naturalHeightPx: z.number().int().positive().nullable().default(null),
 });
 
-export const rectObjectSchema = z.object({
+const rectObjectSchema = z.object({
   ...baseObject,
   type: z.literal('rect'),
   widthMm: z.number().min(0.5).max(DESIGN_LIMITS.maxCanvasMm),
@@ -96,13 +94,13 @@ export const rectObjectSchema = z.object({
   radiusMm: z.number().min(0).max(200).default(0),
 });
 
-export const designObjectSchema = z.discriminatedUnion('type', [
+const designObjectSchema = z.discriminatedUnion('type', [
   textObjectSchema,
   imageObjectSchema,
   rectObjectSchema,
 ]);
 
-export const designCanvasSchema = z.object({
+const designCanvasSchema = z.object({
   widthMm: z.number().min(DESIGN_LIMITS.minCanvasMm).max(DESIGN_LIMITS.maxCanvasMm),
   heightMm: z.number().min(DESIGN_LIMITS.minCanvasMm).max(DESIGN_LIMITS.maxCanvasMm),
   bleedMm: z.number().min(0).max(25).default(3),
@@ -133,18 +131,6 @@ export function mmToPx(mm: number, dpi: number) {
 /** Millimetres -> PDF points (1pt = 1/72in). */
 export function mmToPt(mm: number) {
   return (mm / 25.4) * 72;
-}
-
-/** Pixel dimensions of the full output page (trim + bleed on all sides). */
-export function outputPixelSize(canvas: DesignCanvas) {
-  const widthMm = canvas.widthMm + canvas.bleedMm * 2;
-  const heightMm = canvas.heightMm + canvas.bleedMm * 2;
-  return {
-    widthMm,
-    heightMm,
-    widthPx: Math.round(mmToPx(widthMm, canvas.dpi)),
-    heightPx: Math.round(mmToPx(heightMm, canvas.dpi)),
-  };
 }
 
 export function emptyDesignDocument(canvas: Partial<DesignCanvas> = {}): DesignDocument {

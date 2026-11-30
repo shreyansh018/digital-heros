@@ -19,7 +19,7 @@ import {
   users,
 } from '@/lib/db/schema';
 
-export const PRODUCTION_ORDER_STATUSES = [
+const PRODUCTION_ORDER_STATUSES = [
   'payment',
   'production',
   'completed',
@@ -47,7 +47,7 @@ export type ProductionSearchParams = Record<
   string | string[] | undefined
 >;
 
-export type ProductionReportOrder = {
+type ProductionReportOrder = {
   id: string;
   orderNumber: number;
   status: ProductionOrderStatus;
@@ -337,5 +337,3 @@ export async function getProductionReport(filters: ProductionReportFilters) {
     },
   };
 }
-
-export type ProductionReport = Awaited<ReturnType<typeof getProductionReport>>;

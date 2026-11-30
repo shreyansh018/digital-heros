@@ -90,6 +90,18 @@ node --env-file=.env.local scripts/bootstrap-user.mjs <firebaseUid> <email> "Cus
 
 Do not grant `customer` to staff; the app separates staff from customer-only actions even when legacy roles exist.
 
+Existing accounts can be granted a role without creating a new user:
+
+```bash
+node --env-file=.env.local scripts/grant-role.mjs <email> admin
+```
+
+### Optional setup utilities
+
+- `scripts/setup-firebase-domains.mjs <domain>` — authorize a Firebase Auth domain.
+- `scripts/setup-razorpay-webhook.mjs [base-url]` — create/update the Razorpay webhook.
+- `scripts/setup-job-scheduler.mjs <base-url>` — schedule the HTTP job runner through Supabase `pg_cron`/`pg_net`.
+
 ## 8. Post-deploy verification
 
 ```bash

@@ -5,7 +5,7 @@ export const INVOICE_FILE_KIND = 'invoice_pdf';
 
 export type InvoiceFile = typeof files.$inferSelect;
 
-export type InvoiceLineItem = {
+type InvoiceLineItem = {
   lineId: string;
   productId: string | null;
   description: string;
@@ -17,7 +17,7 @@ export type InvoiceLineItem = {
   configuration: Record<string, unknown>;
 };
 
-export type InvoiceTaxLine = {
+type InvoiceTaxLine = {
   name: string;
   ratePercent: string;
   amount: string;

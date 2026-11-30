@@ -1,6 +1,6 @@
 import type { DesignDocument } from '@/lib/designs/types';
 
-export type PreflightIssue = {
+type PreflightIssue = {
   severity: 'error' | 'warning';
   code: string;
   message: string;
