@@ -1,0 +1,13 @@
+.env
+.env.local
+.env.*.local
+.env.deploy.local
+.env.deploy.local.example
+.vercel
+.next
+node_modules
+test-results
+playwright-report
+blob-report
+migrate.tmp.cjs
+*.log

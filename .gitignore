@@ -1,0 +1,28 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env.*.local
+/data
+*.log
+.DS_Store
+coverage/
+playwright-report/
+test-results/
+.vercel/
+.drizzle/
+*.tsbuildinfo
+.tmp/
+.npm-cache/
+
+# Playwright
+blob-report/
+
+qa-credentials.local.json
+scripts/provision-qa.mjs
+
+# Keep safe environment templates in version control.
+.env*
+!.env.example
+!.env.deploy.local.example
