@@ -56,5 +56,8 @@ export function apiError(error: unknown) {
   const status = typeof (error as any)?.status === 'number' ? (error as any).status : 500;
   const message = error instanceof Error ? error.message : 'Internal server error';
   console.error('[api]', message, error);
-  return NextResponse.json({ error: message }, { status });
+  return NextResponse.json(
+    { error: message },
+    { status, headers: { 'Cache-Control': 'no-store, max-age=0' } },
+  );
 }

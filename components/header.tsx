@@ -11,7 +11,7 @@ export default function Header() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/auth/me', { credentials: 'same-origin' })
+    fetch('/api/auth/me', { credentials: 'same-origin', cache: 'no-store' })
       .then((response) => response.ok ? response.json() : { user: null })
       .then((data) => {
         if (active) setUser(data.user ?? null);

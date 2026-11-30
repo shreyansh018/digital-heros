@@ -6,6 +6,10 @@ import { setSessionCookie } from '@/lib/auth/session';
 import { apiError } from '@/lib/auth/server';
 import { getUserWithRolesByFirebaseUid } from '@/lib/rbac';
 
+export const dynamic = 'force-dynamic';
+
+const NO_STORE = { 'Cache-Control': 'no-store, max-age=0', Vary: 'Cookie' };
+
 function safeNext(value: string | null, requestUrl: string) {
   if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) {
     return '/account';
@@ -52,9 +56,9 @@ export async function POST(req: Request) {
     if (!contentType.includes('application/json')) {
       return NextResponse.redirect(
         new URL(safeNext(new URL(req.url).searchParams.get('next'), req.url), req.url),
-        303,
+        { status: 303, headers: NO_STORE },
       );
     }
-    return NextResponse.json({ user });
+    return NextResponse.json({ user }, { headers: NO_STORE });
   } catch (e) { return apiError(e); }
 }
