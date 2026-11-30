@@ -17,7 +17,9 @@ export function middleware(req: NextRequest) {
   if (!session) {
     const url = new URL('/login', req.url);
     url.searchParams.set('next', pathname);
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(url, {
+      headers: { 'Cache-Control': 'no-store, max-age=0' },
+    });
   }
 
   // Lightweight check only; full verification/RBAC happens in server handlers/pages.
